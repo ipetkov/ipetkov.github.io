@@ -1,15 +1,9 @@
-{% import "macros/date.html" as date_macros -%}
-{% import "macros/head.html" as head_macros -%}
-{% import "macros/menu.html" as menu_macros -%}
-{% import "macros/post.html" as post_macros -%}
-{% import "macros/title.html" as title_macros -%}
-
 <!DOCTYPE html>
 <html lang="{%- if config.default_language -%}{{ config.default_language }}{%- else -%}en{%- endif -%}">
 
 <head>
     <title>{%- block title %}{{ config.title }}{% endblock title -%}</title>
-    {{ head_macros::head(config=config) }}
+    {{ <head config={config} /> }}
 
     {%- if config.generate_feed %}
         <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ get_url(path="rss.xml") | safe }}">
@@ -49,7 +43,7 @@
         </div>
 
         {% block header_menu %}
-        {{ menu_macros::menu(config=config, current_path=current_path) }}
+        {{ <menu config={config} current_url={current_url} /> }}
         {% endblock header_menu %}
     </header>
     {% endblock header %}
@@ -65,8 +59,8 @@
 
             {%- for page in show_pages %}
                 <div class="post on-list">
-                    {{ post_macros::header(page=page) }}
-                    {{ post_macros::content(page=page, summary=true) }}
+                    {{ <header page={page} /> }}
+                    {{ <content page={page} summary={true} /> }}
                 </div>
             {% endfor -%}
             <div class="pagination">
@@ -101,9 +95,9 @@
             {% else %}
                 <div class="copyright">
                     {%- if config.extra.author %}
-                        <span>© {{ date_macros::now_year() }} {{ config.extra.author }}</span>
+                        <span>© {{ <now_year /> }} {{ config.extra.author }}</span>
                     {% else %}
-                        <span>© {{ date_macros::now_year() }} Powered by <a href="https://www.getzola.org/">Zola</a></span>
+                        <span>© {{ <now_year /> }} Powered by <a href="https://www.getzola.org/">Zola</a></span>
                     {% endif -%}
 
                     <span class="copyright-theme">

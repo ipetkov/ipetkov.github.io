@@ -36,10 +36,10 @@ attached to a power brick. At first glance I kind of wished the outlet prongs
 would fold in for a slightly slimmer travel size (Apple laptop chargers have
 spoiled me) but I quickly got over my disappointment.
 
-{{ image(
-  src="deck.jpg",
+{{ <image
+  src="deck.jpg"
   alt="The Steam Deck sitting inside of its case with the top open."
-) }}
+/> }}
 
 The case itself is pretty sturdy. I wouldn't drop it down the stairs or anything
 like that, but the Deck will be safe in a backpack or with your luggage. What I
@@ -48,10 +48,10 @@ lock that I had to cut through. I wasn't particularly worried about a
 supply-chain attack on my Deck during transit, but feels neat to imagine no one
 has seen/tampered with my unit since it came off the factory.
 
-{{ image(
-  src="zipper_lock.jpg",
+{{ <image
+  src="zipper_lock.jpg"
   alt="A Valve-branded tag which loops through and locks the case's zippers."
-) }}
+/> }}
 
 The case also has a little recess in the back with an elastic band over it.
 Perhaps it's a slot to fit the charging cable, because the inside of the case
@@ -59,10 +59,10 @@ fits the Deck precisely with no space to spare. I'm a bit skeptical if the
 charger can securely remain held by the elastic band, but I also haven't tried
 throwing it a backpack to test, so your mileage may vary...
 
-{{ image(
-  src="case_back.jpg",
+{{ <image
+  src="case_back.jpg"
   alt="A small recess in the back of the case, an elastic band which covers it has been stretched open"
-) }}
+/> }}
 
 # Size and Feel
 
@@ -75,11 +75,13 @@ comfortable in my hands. Definitely heavier than the Switch (the Deck is about
 twice as heavy as the Switch as per their weight specs) but still comfortable to
 hold and play in my lap.
 
-{{ figure(
-  src="case_switch.jpg",
-  caption="A Switch inside the case for scale.",
+<figure class="center">
+{{ <image
+  src="case_switch.jpg"
   alt="A Nintendo Switch sits inside the Deck's case with space to spare"
-) }}
+/> }}
+<figcaption class="center">A Switch inside the case for scale.</figcaption>
+</figure>
 
 The button layout feels great and is within easy reach from the thumb sticks. I
 also found that I _really_ liked the buttons on the back of the Deck, especially
@@ -115,10 +117,10 @@ the corner. Tapping on it greeted me with a JavaScript error of all things, and
 I couldn't help but chuckle to myself. It's okay, Valve, fonts on Linux _are_
 hard.
 
-{{ figure(
-  src="emoji_error.jpg",
+{{ <image
+  src="emoji_error.jpg"
   alt="A JavaScript error is shown on the screen: TypeError: Cannot read property 'GetServerRTime32' of undefined"
-) }}
+/> }}
 
 Jokes aside, the problem immediately went away after I manually rebooted (the
 installer rebooted on its own when completing, but clearly it wasn't enough). My
@@ -282,10 +284,10 @@ controller_.
 > rendering the keyboard with a different theme besides the one I've selected. I
 > prefer the default keyboard theme. Apparently Desktop Mode doesn't...
 
-{{ image(
-  src="desktop_mode.jpg",
+{{ <image
+  src="desktop_mode.jpg"
   alt="A picture of the Deck running in Desktop Mode. A KDE Plasma session is shown, with Firefox and Dolphin (a file manager) opened in two separate windows."
-) }}
+/> }}
 
 # Conclusion
 

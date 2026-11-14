@@ -1,7 +1,7 @@
 {% extends "index.html" %}
 
 {%- block title -%}
-{{ title_macros::title(page_title=page.title, main_title=config.title) }}
+{{ <title page_title={page.title} main_title={config.title} /> }}
 {%- endblock -%}
 
 {% block content %}
@@ -10,6 +10,6 @@
 
         {% set section = get_section(path="_index.md") %}
 
-        {{ post_macros::list_posts(pages=section.pages) }}
+        {{ <list_posts pages={section.pages} /> }}
     </div>
 {% endblock content %}

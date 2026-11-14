@@ -4,6 +4,6 @@
     <div class="post">
         <h1 class="post-title">{{ section.title }}</h1>
 
-        {{ post_macros::list_posts(pages=section.pages) }}
+        {{ <list_posts pages={section.pages} /> }}
     </div>
 {% endblock content %}

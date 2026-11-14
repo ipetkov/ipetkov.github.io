@@ -1,5 +1,7 @@
-{ stdenv
-, zola
+{
+  cacert,
+  stdenv,
+  zola,
 }:
 
 stdenv.mkDerivation {
@@ -8,7 +10,10 @@ stdenv.mkDerivation {
 
   src = ./.;
 
-  buildInputs = [ zola ];
+  buildInputs = [
+    cacert
+    zola
+  ];
 
   buildPhase = ''
     zola build -o $out

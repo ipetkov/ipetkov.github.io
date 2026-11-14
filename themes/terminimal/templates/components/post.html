@@ -1,4 +1,4 @@
-{% macro content(page, summary) %}
+{% component content(page, summary) %}
     {%- if summary and page.summary %}
         <div class="post-content">
             {{ page.summary | safe }}
@@ -15,19 +15,19 @@
             {{ page.content | safe }}
         </div>
     {%- endif %}
-{% endmacro content %}
+{% endcomponent content %}
 
 
-{% macro date(page) %}
+{% component date(page) %}
     <span class="post-date">
         {%- if page.date %}
             {{ page.date | date(format="%Y-%m-%d") }}
         {% endif -%}
     </span>
-{% endmacro post_date %}
+{% endcomponent date %}
 
 
-{% macro earlier_later(page) %}
+{% component earlier_later(page, config) %}
     {%- if config.extra.enable_post_view_navigation and page.lower or page.higher %}
         <div class="pagination">
             <div class="pagination__title">
@@ -54,20 +54,20 @@
             </div>
         </div>
     {% endif -%}
-{% endmacro earlier_later %}
+{% endcomponent earlier_later %}
 
 
-{% macro header(page) %}
+{% component header(page) %}
     <h1 class="post-title"><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h1>
     <div class="post-meta-inline">
-        {{ post_macros::date(page=page) }}
+        {{ <date page={page} /> }}
     </div>
 
-    {{ post_macros::tags(page=page) }}
-{% endmacro header %}
+    {{ <tags page={page} /> }}
+{% endcomponent header %}
 
 
-{% macro list_posts(pages) %}
+{% component list_posts(pages) %}
     <ul>
     {%- for page in pages %}
         {%- if page.draft %}
@@ -77,14 +77,14 @@
             <a href="{{ page.permalink | safe }}">
                 <span class="post-date">{{ page.date }}</span>
                 :: <span class="post-list-title">{{ page.title }}</span></a>
-            {{ post_macros::tags(page=page, short=true) }}
+            {{ <tags page={page} short={true} /> }}
         </li>
     {% endfor -%}
     </ul>
-{% endmacro list_posts %}
+{% endcomponent list_posts %}
 
 
-{% macro tags(page, short=false) %}
+{% component tags(page, short=false) %}
     {%- if page.taxonomies and page.taxonomies.tags %}
         <span class="post-tags-inline">
             {%- if short %}
@@ -100,4 +100,4 @@
             {% endfor -%}
         </span>
     {% endif -%}
-{% endmacro tags %}
+{% endcomponent tags %}

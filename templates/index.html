@@ -1,12 +1,16 @@
 {% extends "terminimal/templates/index.html" %}
-{% import "macros/common.html" as common %}
 
 {%- block extra_head -%}
-<meta property="og:title" content="{{- common::get_current_title() -}}">
-<meta property="og:site_name" content="{{- common::domain_without_scheme() -}}">
+<meta property="og:title" content="{{- <get_current_title
+  term={term if term else null}
+  taxonomy={taxonomy if taxonomy else null}
+  section={section if section else null}
+  page={page if page else null}
+/> -}}">
+<meta property="og:site_name" content="{{- <domain_without_scheme base_url={config.base_url} /> -}}">
 <meta property="og:image" content="{{ get_url(path=config.extra.favicon_path) }}">
 <meta property="og:image:type" content="{{ config.extra.favicon_mimetype | safe }}">
-<meta property="og:image:alt" content="{{ common::domain_without_scheme() }} favicon">
+<meta property="og:image:alt" content="{{ <domain_without_scheme base_url={config.base_url} /> }} favicon">
 {% if page -%}
 <meta property="og:url" content="{{ page.permalink | safe }}">
 <meta property="og:description" content="{{ page.description }}">
@@ -19,11 +23,16 @@
 {%- endblock -%}
 
 {% block title %}
-  {{- common::get_current_title() }} | {{ config.title -}}
+  {{- <get_current_title
+    term={term if term else null}
+    taxonomy={taxonomy if taxonomy else null}
+    section={section if section else null}
+    page={page if page else null}
+  /> }} | {{ config.title -}}
 {% endblock title %}
 
 {% block logo_content %}
-{{- common::domain_without_scheme() -}}
+{{- <domain_without_scheme base_url={config.base_url} /> -}}
 {% endblock %}
 
 {% block content %}
@@ -31,10 +40,10 @@
       {%- set max_recent = section.extra.max_recent %}
       {%- set blog = get_section(path="blog/_index.md") %}
       {%- set blog_pages = blog.pages %}
-      {%- for page in blog_pages | slice(end = max_recent) %}
+      {%- for page in blog_pages[:max_recent] %}
         <div class="post on-list">
-          {{ post_macros::header(page=page) }}
-          {{ post_macros::content(page=page, summary=true) }}
+          {{ <header page={page} /> }}
+          {{ <content page={page} summary={true} /> }}
         </div>
       {% endfor -%}
       <div class="pagination">
@@ -55,7 +64,7 @@
   <footer class="footer">
     <div class="footer__inner">
       <div class="copyright">
-        <span>© {{ date_macros::now_year() }} {{ config.extra.author }}</span>
+        <span>© {{ <now_year /> }} {{ config.extra.author }}</span>
 
         <span class="copyright-theme">
           <span class="copyright-theme-sep">:: </span>

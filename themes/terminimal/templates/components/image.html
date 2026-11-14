@@ -1,0 +1,4 @@
+{# NB: cannot indent here as output is inserted before markdown rendering #}
+{%- component image(src, alt, position = "center", style = "") -%}
+<img src="{{ src | safe }}" alt="{{ alt }}" class="{{ position }}" />
+{%- endcomponent image -%}
